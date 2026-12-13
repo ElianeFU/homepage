@@ -1,4 +1,4 @@
-点一下就能下载。<li><a href="${esc(h)}" download>${esc(n)}  ['Resultierende Kräfte · Kurzreferat.pptx','103 KB','files/Resultierende_Kraefte_Kurzreferat.pptx']<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -217,7 +217,7 @@ main{min-height:100vh;display:grid;place-items:center;padding:88px 28px 40px;bac
   <h3>Files</h3>
   <p class="muted">上台要用的 PPT、文档，放这里随取随用。</p>
   <ul class="list" id="fileList"></ul>
-  <p class="note">示例文件。正式上线前建议用网盘分享链接，并在 U 盘或手机里留一份备份。</p>
+  <p class="note">点一下就能下载。</p>
 </aside>
 
 <aside class="panel" id="detail" aria-label="项目详情">
@@ -241,8 +241,8 @@ const socials=[
 ];
 const skills=['After Effects','AIGC','Motion','Web','剪辑','舞台视觉'];
 const files=[
-  ['期末汇报.pptx','12 MB','#'],
-  ['作品集 2026.pdf','8 MB','#']
+  ['Resultierende Kräfte · Kurzreferat.pptx','103 KB','files/Resultierende_Kraefte_Kurzreferat.pptx']
+
 ];
 const projects={
   motion:{t:'Motion',s:'动效、AIGC、舞台视觉与剪辑。',items:[['K-pop 舞台背景','舞台视觉'],['品牌动态视觉','动效'],['AIGC 实验','AIGC'],['视频剪辑','剪辑']],social:true},
@@ -253,7 +253,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const linkRow=([a,b,h])=>`<li><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}<small>${esc(b)} ↗</small></a></li>`;
 
 document.getElementById('socials').innerHTML=socials.map(linkRow).join('');
-document.getElementById('fileList').innerHTML=files.map(([n,sz,h])=>`<li><a href="${esc(h)}">${esc(n)}<small>${esc(sz)}</small></a></li>`).join('');
+document.getElementById('fileList').innerHTML=files.map(([n,sz,h])=>`<li><a href="${esc(h)}" download>${esc(n)}<small>${esc(sz)}</small></a></li>`).join('');
 const orbit=document.getElementById('orbit');
 orbit.innerHTML=skills.map((k,i)=>{const a=i/skills.length*Math.PI*2,r=100;return `<span style="transform:translate(-50%,-50%) translate(${(Math.cos(a)*r).toFixed(1)}px,${(Math.sin(a)*r).toFixed(1)}px)">${esc(k)}</span>`}).join('');
 
